@@ -1,3 +1,10 @@
-// Pustaka inti transkrip-merkle.
-// Re-export API publik di Fase F1. Kerangka F0: belum ada ekspor.
-export {};
+// Pustaka inti transkrip-merkle. API publik (lihat docs/PRD.md bagian 7).
+export * from './errors';
+export * from './canonical';
+export * from './salt';
+export * from './schema';
+export * from './leaf';
+export * from './tree';
+export * from './credential';
+export * from './presentation';
+export * from './verify';
