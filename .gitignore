@@ -1,0 +1,30 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+*.tsbuildinfo
+
+# environment / secrets
+.env
+.env.*
+!.env.example
+
+# data sintetis (tidak pernah di-commit)
+data/
+!data/.gitkeep
+
+# Foundry
+out/
+cache/
+broadcast/
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+
+# coverage / test
+coverage/
+
+# misc
+*.log
+.DS_Store

@@ -1,0 +1,10 @@
+node_modules/
+docs/
+dist/
+coverage/
+data/
+contracts/lib/
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+pnpm-lock.yaml

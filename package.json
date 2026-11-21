@@ -1,0 +1,39 @@
+{
+  "name": "transkrip-merkle",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Prototipe verifikasi transkrip akademik dengan pengungkapan selektif berbasis pohon Merkle ber-salt (Base Sepolia).",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@10.24.0",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  },
+  "scripts": {
+    "test": "pnpm -r --if-present test",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "cli": "tsx packages/cli/src/index.ts",
+    "exp:e1": "tsx experiments/e1-correctness.ts",
+    "exp:e2": "tsx experiments/e2-privacy.ts",
+    "exp:e3": "tsx experiments/e3-latency.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@types/node": "^22.10.0",
+    "core": "workspace:*",
+    "eslint": "^9.17.0",
+    "prettier": "^3.4.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.0",
+    "vitest": "^2.1.8"
+  }
+}
