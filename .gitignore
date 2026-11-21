@@ -10,9 +10,17 @@ dist/
 .env.*
 !.env.example
 
-# data sintetis (tidak pernah di-commit)
+# data sintetis & kredensial (tidak pernah di-commit)
 data/
 !data/.gitkeep
+
+# pertahanan berlapis: kredensial/presentasi/receipt di mana pun, jangan sampai ter-commit.
+# (semua output CLI sebenarnya sudah di data/, ini jaring pengaman bila dibuat di tempat lain)
+credentials/
+*.cred.json
+pres-*.json
+presentasi-*.json
+anchor-receipt.json
 
 # Foundry
 out/
