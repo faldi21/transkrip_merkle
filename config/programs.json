@@ -1,0 +1,923 @@
+{
+  "_note": "data sintetis — kurikulum rekaan, bukan kurikulum resmi UMKT",
+  "programs": [
+    {
+      "prodi": "S1 Teknik Informatika",
+      "kodePrefix": "IF",
+      "courses": [
+        {
+          "kode": "IF101",
+          "nama": "Pendidikan Agama",
+          "sks": 2,
+          "semester": 1
+        },
+        {
+          "kode": "IF102",
+          "nama": "Pendidikan Pancasila",
+          "sks": 2,
+          "semester": 1
+        },
+        {
+          "kode": "IF103",
+          "nama": "Pendidikan Kewarganegaraan",
+          "sks": 2,
+          "semester": 2
+        },
+        {
+          "kode": "IF104",
+          "nama": "Bahasa Indonesia",
+          "sks": 2,
+          "semester": 1
+        },
+        {
+          "kode": "IF105",
+          "nama": "Bahasa Inggris",
+          "sks": 2,
+          "semester": 2
+        },
+        {
+          "kode": "IF106",
+          "nama": "Kewirausahaan",
+          "sks": 2,
+          "semester": 5
+        },
+        {
+          "kode": "IF107",
+          "nama": "Metodologi Penelitian",
+          "sks": 2,
+          "semester": 6
+        },
+        {
+          "kode": "IF108",
+          "nama": "Kuliah Kerja Nyata",
+          "sks": 2,
+          "semester": 7
+        },
+        {
+          "kode": "IF109",
+          "nama": "Etika Profesi",
+          "sks": 2,
+          "semester": 7
+        },
+        {
+          "kode": "IF110",
+          "nama": "Skripsi",
+          "sks": 4,
+          "semester": 8
+        },
+        {
+          "kode": "IF111",
+          "nama": "Algoritma dan Pemrograman",
+          "sks": 4,
+          "semester": 1
+        },
+        {
+          "kode": "IF112",
+          "nama": "Struktur Data",
+          "sks": 4,
+          "semester": 1
+        },
+        {
+          "kode": "IF113",
+          "nama": "Basis Data",
+          "sks": 4,
+          "semester": 1
+        },
+        {
+          "kode": "IF114",
+          "nama": "Matematika Diskret",
+          "sks": 4,
+          "semester": 1
+        },
+        {
+          "kode": "IF115",
+          "nama": "Kalkulus",
+          "sks": 4,
+          "semester": 1
+        },
+        {
+          "kode": "IF116",
+          "nama": "Aljabar Linear",
+          "sks": 3,
+          "semester": 2
+        },
+        {
+          "kode": "IF117",
+          "nama": "Organisasi dan Arsitektur Komputer",
+          "sks": 3,
+          "semester": 2
+        },
+        {
+          "kode": "IF118",
+          "nama": "Sistem Operasi",
+          "sks": 3,
+          "semester": 2
+        },
+        {
+          "kode": "IF119",
+          "nama": "Jaringan Komputer",
+          "sks": 3,
+          "semester": 2
+        },
+        {
+          "kode": "IF120",
+          "nama": "Pemrograman Berorientasi Objek",
+          "sks": 3,
+          "semester": 2
+        },
+        {
+          "kode": "IF121",
+          "nama": "Rekayasa Perangkat Lunak",
+          "sks": 3,
+          "semester": 3
+        },
+        {
+          "kode": "IF122",
+          "nama": "Interaksi Manusia dan Komputer",
+          "sks": 3,
+          "semester": 3
+        },
+        {
+          "kode": "IF123",
+          "nama": "Kecerdasan Buatan",
+          "sks": 3,
+          "semester": 3
+        },
+        {
+          "kode": "IF124",
+          "nama": "Pembelajaran Mesin",
+          "sks": 3,
+          "semester": 3
+        },
+        {
+          "kode": "IF125",
+          "nama": "Pemrograman Web",
+          "sks": 3,
+          "semester": 3
+        },
+        {
+          "kode": "IF126",
+          "nama": "Pemrograman Mobile",
+          "sks": 3,
+          "semester": 4
+        },
+        {
+          "kode": "IF127",
+          "nama": "Keamanan Informasi",
+          "sks": 3,
+          "semester": 4
+        },
+        {
+          "kode": "IF128",
+          "nama": "Sistem Terdistribusi",
+          "sks": 3,
+          "semester": 4
+        },
+        {
+          "kode": "IF129",
+          "nama": "Grafika Komputer",
+          "sks": 3,
+          "semester": 4
+        },
+        {
+          "kode": "IF130",
+          "nama": "Teori Bahasa dan Automata",
+          "sks": 3,
+          "semester": 4
+        },
+        {
+          "kode": "IF131",
+          "nama": "Kompilator",
+          "sks": 3,
+          "semester": 5
+        },
+        {
+          "kode": "IF132",
+          "nama": "Analisis dan Desain Algoritma",
+          "sks": 3,
+          "semester": 5
+        },
+        {
+          "kode": "IF133",
+          "nama": "Statistika dan Probabilitas",
+          "sks": 3,
+          "semester": 5
+        },
+        {
+          "kode": "IF134",
+          "nama": "Sistem Basis Data Lanjut",
+          "sks": 3,
+          "semester": 5
+        },
+        {
+          "kode": "IF135",
+          "nama": "Penggalian Data",
+          "sks": 3,
+          "semester": 5
+        },
+        {
+          "kode": "IF136",
+          "nama": "Komputasi Awan",
+          "sks": 3,
+          "semester": 6
+        },
+        {
+          "kode": "IF137",
+          "nama": "Pemrograman Fungsional",
+          "sks": 3,
+          "semester": 6
+        },
+        {
+          "kode": "IF138",
+          "nama": "Sistem Tertanam",
+          "sks": 3,
+          "semester": 6
+        },
+        {
+          "kode": "IF139",
+          "nama": "Pengolahan Citra",
+          "sks": 3,
+          "semester": 6
+        },
+        {
+          "kode": "IF140",
+          "nama": "Jaringan Nirkabel",
+          "sks": 3,
+          "semester": 6
+        },
+        {
+          "kode": "IF141",
+          "nama": "Manajemen Proyek TI",
+          "sks": 3,
+          "semester": 7
+        },
+        {
+          "kode": "IF142",
+          "nama": "Pemrograman Paralel",
+          "sks": 3,
+          "semester": 7
+        },
+        {
+          "kode": "IF143",
+          "nama": "Sistem Informasi Geografis",
+          "sks": 3,
+          "semester": 7
+        },
+        {
+          "kode": "IF144",
+          "nama": "Internet of Things",
+          "sks": 3,
+          "semester": 7
+        },
+        {
+          "kode": "IF145",
+          "nama": "Visualisasi Data",
+          "sks": 3,
+          "semester": 7
+        },
+        {
+          "kode": "IF146",
+          "nama": "Pengujian Perangkat Lunak",
+          "sks": 3,
+          "semester": 8
+        },
+        {
+          "kode": "IF147",
+          "nama": "Arsitektur Perangkat Lunak",
+          "sks": 3,
+          "semester": 8
+        },
+        {
+          "kode": "IF148",
+          "nama": "Kriptografi Terapan",
+          "sks": 2,
+          "semester": 8
+        },
+        {
+          "kode": "IF149",
+          "nama": "Komputasi Bergerak",
+          "sks": 2,
+          "semester": 8
+        },
+        {
+          "kode": "IF150",
+          "nama": "Sistem Cerdas",
+          "sks": 2,
+          "semester": 8
+        }
+      ]
+    },
+    {
+      "prodi": "S1 Sistem Informasi",
+      "kodePrefix": "SI",
+      "courses": [
+        {
+          "kode": "SI101",
+          "nama": "Pendidikan Agama",
+          "sks": 2,
+          "semester": 1
+        },
+        {
+          "kode": "SI102",
+          "nama": "Pendidikan Pancasila",
+          "sks": 2,
+          "semester": 1
+        },
+        {
+          "kode": "SI103",
+          "nama": "Pendidikan Kewarganegaraan",
+          "sks": 2,
+          "semester": 2
+        },
+        {
+          "kode": "SI104",
+          "nama": "Bahasa Indonesia",
+          "sks": 2,
+          "semester": 1
+        },
+        {
+          "kode": "SI105",
+          "nama": "Bahasa Inggris",
+          "sks": 2,
+          "semester": 2
+        },
+        {
+          "kode": "SI106",
+          "nama": "Kewirausahaan",
+          "sks": 2,
+          "semester": 5
+        },
+        {
+          "kode": "SI107",
+          "nama": "Metodologi Penelitian",
+          "sks": 2,
+          "semester": 6
+        },
+        {
+          "kode": "SI108",
+          "nama": "Kuliah Kerja Nyata",
+          "sks": 2,
+          "semester": 7
+        },
+        {
+          "kode": "SI109",
+          "nama": "Etika Profesi",
+          "sks": 2,
+          "semester": 7
+        },
+        {
+          "kode": "SI110",
+          "nama": "Skripsi",
+          "sks": 4,
+          "semester": 8
+        },
+        {
+          "kode": "SI111",
+          "nama": "Konsep Sistem Informasi",
+          "sks": 4,
+          "semester": 1
+        },
+        {
+          "kode": "SI112",
+          "nama": "Analisis dan Perancangan Sistem",
+          "sks": 4,
+          "semester": 1
+        },
+        {
+          "kode": "SI113",
+          "nama": "Basis Data",
+          "sks": 4,
+          "semester": 1
+        },
+        {
+          "kode": "SI114",
+          "nama": "Pemrograman Dasar",
+          "sks": 4,
+          "semester": 1
+        },
+        {
+          "kode": "SI115",
+          "nama": "Proses Bisnis",
+          "sks": 4,
+          "semester": 1
+        },
+        {
+          "kode": "SI116",
+          "nama": "Pengantar Manajemen",
+          "sks": 3,
+          "semester": 2
+        },
+        {
+          "kode": "SI117",
+          "nama": "Akuntansi Dasar",
+          "sks": 3,
+          "semester": 2
+        },
+        {
+          "kode": "SI118",
+          "nama": "E-Bisnis",
+          "sks": 3,
+          "semester": 2
+        },
+        {
+          "kode": "SI119",
+          "nama": "Perencanaan Sumber Daya Perusahaan",
+          "sks": 3,
+          "semester": 2
+        },
+        {
+          "kode": "SI120",
+          "nama": "Tata Kelola Teknologi Informasi",
+          "sks": 3,
+          "semester": 2
+        },
+        {
+          "kode": "SI121",
+          "nama": "Manajemen Proyek Sistem Informasi",
+          "sks": 3,
+          "semester": 3
+        },
+        {
+          "kode": "SI122",
+          "nama": "Sistem Pendukung Keputusan",
+          "sks": 3,
+          "semester": 3
+        },
+        {
+          "kode": "SI123",
+          "nama": "Intelijensi Bisnis",
+          "sks": 3,
+          "semester": 3
+        },
+        {
+          "kode": "SI124",
+          "nama": "Audit Sistem Informasi",
+          "sks": 3,
+          "semester": 3
+        },
+        {
+          "kode": "SI125",
+          "nama": "Keamanan Sistem Informasi",
+          "sks": 3,
+          "semester": 3
+        },
+        {
+          "kode": "SI126",
+          "nama": "Pemrograman Web",
+          "sks": 3,
+          "semester": 4
+        },
+        {
+          "kode": "SI127",
+          "nama": "Pemrograman Basis Data",
+          "sks": 3,
+          "semester": 4
+        },
+        {
+          "kode": "SI128",
+          "nama": "Rekayasa Kebutuhan",
+          "sks": 3,
+          "semester": 4
+        },
+        {
+          "kode": "SI129",
+          "nama": "Interaksi Manusia dan Komputer",
+          "sks": 3,
+          "semester": 4
+        },
+        {
+          "kode": "SI130",
+          "nama": "Jaringan Komputer",
+          "sks": 3,
+          "semester": 4
+        },
+        {
+          "kode": "SI131",
+          "nama": "Manajemen Rantai Pasok",
+          "sks": 3,
+          "semester": 5
+        },
+        {
+          "kode": "SI132",
+          "nama": "Manajemen Hubungan Pelanggan",
+          "sks": 3,
+          "semester": 5
+        },
+        {
+          "kode": "SI133",
+          "nama": "Analitika Bisnis",
+          "sks": 3,
+          "semester": 5
+        },
+        {
+          "kode": "SI134",
+          "nama": "Sistem Informasi Manajemen",
+          "sks": 3,
+          "semester": 5
+        },
+        {
+          "kode": "SI135",
+          "nama": "Pemodelan Proses Bisnis",
+          "sks": 3,
+          "semester": 5
+        },
+        {
+          "kode": "SI136",
+          "nama": "Infrastruktur Teknologi Informasi",
+          "sks": 3,
+          "semester": 6
+        },
+        {
+          "kode": "SI137",
+          "nama": "Komputasi Awan",
+          "sks": 3,
+          "semester": 6
+        },
+        {
+          "kode": "SI138",
+          "nama": "Manajemen Data",
+          "sks": 3,
+          "semester": 6
+        },
+        {
+          "kode": "SI139",
+          "nama": "Perancangan Pengalaman Pengguna",
+          "sks": 3,
+          "semester": 6
+        },
+        {
+          "kode": "SI140",
+          "nama": "Kewirausahaan Digital",
+          "sks": 3,
+          "semester": 6
+        },
+        {
+          "kode": "SI141",
+          "nama": "Sistem Informasi Akuntansi",
+          "sks": 3,
+          "semester": 7
+        },
+        {
+          "kode": "SI142",
+          "nama": "Manajemen Pengetahuan",
+          "sks": 3,
+          "semester": 7
+        },
+        {
+          "kode": "SI143",
+          "nama": "Gudang Data",
+          "sks": 3,
+          "semester": 7
+        },
+        {
+          "kode": "SI144",
+          "nama": "Analisis Data Besar",
+          "sks": 3,
+          "semester": 7
+        },
+        {
+          "kode": "SI145",
+          "nama": "Transformasi Digital",
+          "sks": 3,
+          "semester": 7
+        },
+        {
+          "kode": "SI146",
+          "nama": "Manajemen Layanan Teknologi Informasi",
+          "sks": 3,
+          "semester": 8
+        },
+        {
+          "kode": "SI147",
+          "nama": "Integrasi Aplikasi Perusahaan",
+          "sks": 3,
+          "semester": 8
+        },
+        {
+          "kode": "SI148",
+          "nama": "Metodologi Pengembangan Sistem",
+          "sks": 2,
+          "semester": 8
+        },
+        {
+          "kode": "SI149",
+          "nama": "Tata Kelola Data",
+          "sks": 2,
+          "semester": 8
+        },
+        {
+          "kode": "SI150",
+          "nama": "Strategi Sistem Informasi",
+          "sks": 2,
+          "semester": 8
+        }
+      ]
+    },
+    {
+      "prodi": "S1 Akuntansi",
+      "kodePrefix": "AK",
+      "courses": [
+        {
+          "kode": "AK101",
+          "nama": "Pendidikan Agama",
+          "sks": 2,
+          "semester": 1
+        },
+        {
+          "kode": "AK102",
+          "nama": "Pendidikan Pancasila",
+          "sks": 2,
+          "semester": 1
+        },
+        {
+          "kode": "AK103",
+          "nama": "Pendidikan Kewarganegaraan",
+          "sks": 2,
+          "semester": 2
+        },
+        {
+          "kode": "AK104",
+          "nama": "Bahasa Indonesia",
+          "sks": 2,
+          "semester": 1
+        },
+        {
+          "kode": "AK105",
+          "nama": "Bahasa Inggris",
+          "sks": 2,
+          "semester": 2
+        },
+        {
+          "kode": "AK106",
+          "nama": "Kewirausahaan",
+          "sks": 2,
+          "semester": 5
+        },
+        {
+          "kode": "AK107",
+          "nama": "Metodologi Penelitian",
+          "sks": 2,
+          "semester": 6
+        },
+        {
+          "kode": "AK108",
+          "nama": "Kuliah Kerja Nyata",
+          "sks": 2,
+          "semester": 7
+        },
+        {
+          "kode": "AK109",
+          "nama": "Etika Profesi",
+          "sks": 2,
+          "semester": 7
+        },
+        {
+          "kode": "AK110",
+          "nama": "Skripsi",
+          "sks": 4,
+          "semester": 8
+        },
+        {
+          "kode": "AK111",
+          "nama": "Pengantar Akuntansi",
+          "sks": 4,
+          "semester": 1
+        },
+        {
+          "kode": "AK112",
+          "nama": "Akuntansi Keuangan Menengah",
+          "sks": 4,
+          "semester": 1
+        },
+        {
+          "kode": "AK113",
+          "nama": "Akuntansi Keuangan Lanjutan",
+          "sks": 4,
+          "semester": 1
+        },
+        {
+          "kode": "AK114",
+          "nama": "Akuntansi Biaya",
+          "sks": 4,
+          "semester": 1
+        },
+        {
+          "kode": "AK115",
+          "nama": "Akuntansi Manajemen",
+          "sks": 4,
+          "semester": 1
+        },
+        {
+          "kode": "AK116",
+          "nama": "Pengauditan",
+          "sks": 3,
+          "semester": 2
+        },
+        {
+          "kode": "AK117",
+          "nama": "Perpajakan",
+          "sks": 3,
+          "semester": 2
+        },
+        {
+          "kode": "AK118",
+          "nama": "Sistem Informasi Akuntansi",
+          "sks": 3,
+          "semester": 2
+        },
+        {
+          "kode": "AK119",
+          "nama": "Akuntansi Sektor Publik",
+          "sks": 3,
+          "semester": 2
+        },
+        {
+          "kode": "AK120",
+          "nama": "Analisis Laporan Keuangan",
+          "sks": 3,
+          "semester": 2
+        },
+        {
+          "kode": "AK121",
+          "nama": "Manajemen Keuangan",
+          "sks": 3,
+          "semester": 3
+        },
+        {
+          "kode": "AK122",
+          "nama": "Ekonomi Mikro",
+          "sks": 3,
+          "semester": 3
+        },
+        {
+          "kode": "AK123",
+          "nama": "Ekonomi Makro",
+          "sks": 3,
+          "semester": 3
+        },
+        {
+          "kode": "AK124",
+          "nama": "Statistika Ekonomi",
+          "sks": 3,
+          "semester": 3
+        },
+        {
+          "kode": "AK125",
+          "nama": "Matematika Ekonomi",
+          "sks": 3,
+          "semester": 3
+        },
+        {
+          "kode": "AK126",
+          "nama": "Pengantar Bisnis",
+          "sks": 3,
+          "semester": 4
+        },
+        {
+          "kode": "AK127",
+          "nama": "Pengantar Manajemen",
+          "sks": 3,
+          "semester": 4
+        },
+        {
+          "kode": "AK128",
+          "nama": "Hukum Bisnis",
+          "sks": 3,
+          "semester": 4
+        },
+        {
+          "kode": "AK129",
+          "nama": "Akuntansi Syariah",
+          "sks": 3,
+          "semester": 4
+        },
+        {
+          "kode": "AK130",
+          "nama": "Teori Akuntansi",
+          "sks": 3,
+          "semester": 4
+        },
+        {
+          "kode": "AK131",
+          "nama": "Akuntansi Perbankan",
+          "sks": 3,
+          "semester": 5
+        },
+        {
+          "kode": "AK132",
+          "nama": "Penganggaran",
+          "sks": 3,
+          "semester": 5
+        },
+        {
+          "kode": "AK133",
+          "nama": "Akuntansi Pemerintahan",
+          "sks": 3,
+          "semester": 5
+        },
+        {
+          "kode": "AK134",
+          "nama": "Audit Internal",
+          "sks": 3,
+          "semester": 5
+        },
+        {
+          "kode": "AK135",
+          "nama": "Akuntansi Perpajakan",
+          "sks": 3,
+          "semester": 5
+        },
+        {
+          "kode": "AK136",
+          "nama": "Pasar Modal",
+          "sks": 3,
+          "semester": 6
+        },
+        {
+          "kode": "AK137",
+          "nama": "Manajemen Investasi",
+          "sks": 3,
+          "semester": 6
+        },
+        {
+          "kode": "AK138",
+          "nama": "Akuntansi Keperilakuan",
+          "sks": 3,
+          "semester": 6
+        },
+        {
+          "kode": "AK139",
+          "nama": "Sistem Pengendalian Manajemen",
+          "sks": 3,
+          "semester": 6
+        },
+        {
+          "kode": "AK140",
+          "nama": "Etika Bisnis",
+          "sks": 3,
+          "semester": 6
+        },
+        {
+          "kode": "AK141",
+          "nama": "Akuntansi Internasional",
+          "sks": 3,
+          "semester": 7
+        },
+        {
+          "kode": "AK142",
+          "nama": "Komputer Akuntansi",
+          "sks": 3,
+          "semester": 7
+        },
+        {
+          "kode": "AK143",
+          "nama": "Akuntansi Forensik",
+          "sks": 3,
+          "semester": 7
+        },
+        {
+          "kode": "AK144",
+          "nama": "Tata Kelola Perusahaan",
+          "sks": 3,
+          "semester": 7
+        },
+        {
+          "kode": "AK145",
+          "nama": "Manajemen Risiko",
+          "sks": 3,
+          "semester": 7
+        },
+        {
+          "kode": "AK146",
+          "nama": "Perpajakan Lanjutan",
+          "sks": 3,
+          "semester": 8
+        },
+        {
+          "kode": "AK147",
+          "nama": "Akuntansi Koperasi dan UMKM",
+          "sks": 3,
+          "semester": 8
+        },
+        {
+          "kode": "AK148",
+          "nama": "Analisis Portofolio",
+          "sks": 2,
+          "semester": 8
+        },
+        {
+          "kode": "AK149",
+          "nama": "Seminar Akuntansi",
+          "sks": 2,
+          "semester": 8
+        },
+        {
+          "kode": "AK150",
+          "nama": "Praktikum Akuntansi",
+          "sks": 2,
+          "semester": 8
+        }
+      ]
+    }
+  ]
+}
