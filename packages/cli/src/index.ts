@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { config as loadDotenv } from 'dotenv';
 import { parseFlags } from './args';
 import { assertChainId } from './env';
+import { runFixtures } from './fixtures';
 import { runGenerate } from './generate';
 import { runIssue } from './issue';
 import { REPO_ROOT } from './paths';
@@ -42,6 +43,9 @@ function main(): void {
       break;
     case 'issue':
       runIssue(flags);
+      break;
+    case 'fixtures':
+      runFixtures();
       break;
     default:
       console.error(`Perintah "${command}" belum diimplementasikan (menyusul di fase berikutnya).`);
