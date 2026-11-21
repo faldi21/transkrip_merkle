@@ -4,10 +4,13 @@
 import { join } from 'node:path';
 import { config as loadDotenv } from 'dotenv';
 import { parseFlags } from './args';
+import { runAnchor } from './anchor';
 import { assertChainId } from './env';
 import { runFixtures } from './fixtures';
 import { runGenerate } from './generate';
 import { runIssue } from './issue';
+import { runPresent } from './present';
+import { runVerify } from './verify';
 import { REPO_ROOT } from './paths';
 
 loadDotenv({ path: join(REPO_ROOT, '.env') });
@@ -19,7 +22,7 @@ function usage(): void {
   console.log(`Perintah: ${COMMANDS.join(' | ')}`);
 }
 
-function main(): void {
+async function main(): Promise<void> {
   const [command, ...rest] = process.argv.slice(2);
 
   if (!command || command === '--help' || command === '-h') {
@@ -44,6 +47,15 @@ function main(): void {
     case 'issue':
       runIssue(flags);
       break;
+    case 'anchor':
+      await runAnchor(flags);
+      break;
+    case 'present':
+      runPresent(flags);
+      break;
+    case 'verify':
+      await runVerify(flags);
+      break;
     case 'fixtures':
       runFixtures();
       break;
@@ -53,9 +65,7 @@ function main(): void {
   }
 }
 
-try {
-  main();
-} catch (err) {
+main().catch((err) => {
   console.error(`Galat: ${err instanceof Error ? err.message : String(err)}`);
   process.exitCode = 1;
-}
+});

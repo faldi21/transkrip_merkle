@@ -1,4 +1,6 @@
 import { StandardMerkleTree } from '@openzeppelin/merkle-tree';
+import { getAddress, type Hex, type PublicClient } from 'viem';
+import { REGISTRY_ABI } from './abi';
 import type { VerifyErrorCode } from './errors';
 import { BATCH_TYPES, LEAF_TYPES } from './leaf';
 import { presentationSchema } from './schema';
@@ -98,4 +100,77 @@ export function verifyPresentationOffline(p: unknown, opts?: OfflineOptions): Ve
     disclosed,
     timings: { parse: parseEnd - start, offchain: end - parseEnd, rpc: 0, total: end - start },
   };
+}
+
+// Hanya readContract yang dipakai; tipe dipersempit agar PublicClient terspesialisasi
+// (chain tertentu) tetap bisa diterima tanpa friksi varian generik viem.
+export interface OnlineDeps {
+  client: Pick<PublicClient, 'readContract'>;
+  expectedChainId?: number;
+}
+
+// Verifikasi lengkap (tahap 1–7 PRD bagian 7): off-chain + cek blockchain.
+// Tahap 6 isValidRoot, tahap 7 kecocokan penerbit. Kegagalan RPC → E_RPC (bukan "tidak sah").
+export async function verifyPresentation(p: unknown, deps: OnlineDeps): Promise<VerifyResult> {
+  const expectedChainId = deps.expectedChainId ?? DEFAULT_CHAIN_ID;
+
+  // Tahap 1–5 off-chain. Jika sudah gagal, kembalikan apa adanya (rpc = 0).
+  const offline = verifyPresentationOffline(p, { expectedChainId });
+  if (!offline.ok) return offline;
+
+  // Sudah lolos skema, aman untuk parse langsung demi mengambil registry/root/issuer.
+  const pres = presentationSchema.parse(p);
+  const { parse, offchain } = offline.timings;
+  const rpcStart = now();
+
+  const withRpc = (): Timings => {
+    const rpc = now() - rpcStart;
+    return { parse, offchain, rpc, total: parse + offchain + rpc };
+  };
+
+  try {
+    const registry = getAddress(pres.registry) as Hex;
+    const root = pres.batch.root as Hex;
+
+    // Tahap 6: akar tercatat DAN penerbit masih memegang ISSUER_ROLE.
+    const valid = (await deps.client.readContract({
+      address: registry,
+      abi: REGISTRY_ABI,
+      functionName: 'isValidRoot',
+      args: [root],
+    })) as boolean;
+    if (!valid) {
+      return {
+        ok: false,
+        code: 'E_ROOT_NOT_ANCHORED',
+        detail: 'akar batch tidak tercatat atau penerbitnya tidak lagi berperan',
+        timings: withRpc(),
+      };
+    }
+
+    // Tahap 7: penerbit pencatat == issuer.address pada presentasi.
+    const batch = (await deps.client.readContract({
+      address: registry,
+      abi: REGISTRY_ABI,
+      functionName: 'getBatch',
+      args: [root],
+    })) as { issuer: Hex };
+    if (getAddress(batch.issuer) !== getAddress(pres.issuer.address)) {
+      return {
+        ok: false,
+        code: 'E_ISSUER_MISMATCH',
+        detail: `penerbit pencatat ${batch.issuer} tidak sama dengan ${pres.issuer.address}`,
+        timings: withRpc(),
+      };
+    }
+
+    return { ok: true, disclosed: offline.disclosed, timings: withRpc() };
+  } catch (err) {
+    return {
+      ok: false,
+      code: 'E_RPC',
+      detail: `kegagalan RPC: ${err instanceof Error ? err.message : String(err)}`,
+      timings: withRpc(),
+    };
+  }
 }

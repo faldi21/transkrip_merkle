@@ -1,9 +1,9 @@
 {
   "chainId": 84532,
   "network": "base-sepolia",
-  "registry": null,
-  "deployer": null,
-  "txHash": null,
-  "deployedAt": null,
-  "commit": null
+  "registry": "0x2987C009917AF9014C808ab2776348145A54556c",
+  "deployer": "0x62dc14Fe819A241e176ee6A813f51045d04A0cda",
+  "txHash": "0xe09e03a6cd519b9b3a07fba1e5efb259d9894eec33cf7a497b7e49beb7300b1e",
+  "deployedAt": 1795234789,
+  "commit": "2a6ee86e35b9d66d867c572b6815b8cf89766a83"
 }

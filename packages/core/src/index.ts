@@ -1,5 +1,6 @@
 // Pustaka inti transkrip-merkle. API publik (lihat docs/PRD.md bagian 7).
 export * from './errors';
+export * from './abi';
 export * from './canonical';
 export * from './salt';
 export * from './schema';

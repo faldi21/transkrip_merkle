@@ -1,3 +1,6 @@
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { assertChainId, resolveIssueContext } from '../src/env';
 
@@ -17,13 +20,25 @@ describe('assertChainId', () => {
   });
 });
 
+// Path deployments yang tidak ada → paksa jalur placeholder (uji tak bergantung repo).
+const NO_DEPLOYMENTS = '/tmp/transkrip-merkle-nonexistent-deployments.json';
+
 describe('resolveIssueContext', () => {
-  it('memakai placeholder bila env minimal', () => {
-    const ctx = resolveIssueContext({ CHAIN_ID: '84532' });
+  it('memakai placeholder bila env minimal (tanpa deployments)', () => {
+    const ctx = resolveIssueContext({ CHAIN_ID: '84532' }, NO_DEPLOYMENTS);
     expect(ctx.chainId).toBe(84532);
     expect(ctx.registry).toMatch(/^0x0{40}$/);
     expect(ctx.issuer.address).toMatch(/^0x0{40}$/);
     expect(ctx.issuer.name).toContain('data sintetis');
+  });
+
+  it('mengambil registry dari file deployments bila env kosong', () => {
+    const deployed = '0x2987C009917AF9014C808ab2776348145A54556c';
+    const dir = mkdtempSync(join(tmpdir(), 'tm-deploy-'));
+    const file = join(dir, 'base-sepolia.json');
+    writeFileSync(file, JSON.stringify({ registry: deployed }));
+    const ctx = resolveIssueContext({ CHAIN_ID: '84532' }, file);
+    expect(ctx.registry).toBe(deployed);
   });
 
   it('memakai ISSUER_ADDRESS, REGISTRY_ADDRESS, dan ISSUER_NAME dari env', () => {
