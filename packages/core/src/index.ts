@@ -9,3 +9,4 @@ export * from './tree';
 export * from './credential';
 export * from './presentation';
 export * from './verify';
+export * from './official';

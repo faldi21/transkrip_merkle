@@ -36,6 +36,26 @@ export function computeTotalSks(courses: Course[]): number {
   return courses.reduce((sum, c) => sum + c.sks, 0);
 }
 
+// Aturan predikat kelulusan (F8a). Dinilai dari atas; label pertama yang min-nya ≤ IPK dipakai.
+export interface PredikatRule {
+  min: number;
+  label: string;
+}
+
+// Predikat dari IPK (string dua desimal). Mengembalikan label dari aturan, atau '' bila tak cocok.
+export function computePredikat(ipk: string, rules: PredikatRule[]): string {
+  const v = Number(ipk);
+  for (const r of rules) {
+    if (v >= r.min) return r.label;
+  }
+  return '';
+}
+
+// Nomor transkrip resmi (F8a): UMKT-<batchId>-<6 digit urut>. Contoh: UMKT-2027-1-000123.
+export function formatNomor(batchId: string, seq: number): string {
+  return `UMKT-${batchId}-${String(seq).padStart(6, '0')}`;
+}
+
 // IPK = Σ(bobot nilai × sks) / Σ(sks), dua desimal. Bobot dari config/grading.json.
 export function computeIpk(courses: Course[], grading: Grading): string {
   const totalSks = computeTotalSks(courses);
@@ -56,7 +76,7 @@ export function computeIpk(courses: Course[], grading: Grading): string {
 export function transcriptToLeaves(
   t: Transcript,
   grading: Grading,
-  opts?: { rng?: Rng; transcriptId?: Hex },
+  opts?: { rng?: Rng; transcriptId?: Hex; nomor?: string; predikat?: PredikatRule[] },
 ): LeafInput[] {
   const rng = opts?.rng ?? randomBytes32;
   const transcriptId = opts?.transcriptId ?? rng();
@@ -66,13 +86,23 @@ export function transcriptToLeaves(
     leaves.push({ transcriptId, key, value, salt: rng() });
   };
 
+  const ipk = computeIpk(t.courses, grading);
+
   // atribut
   push('attr:nim', canonicalJson(t.nim));
   push('attr:nama', canonicalJson(t.nama));
   push('attr:prodi', canonicalJson(t.prodi));
-  push('attr:ipk', canonicalJson(computeIpk(t.courses, grading)));
+  push('attr:ipk', canonicalJson(ipk));
   push('attr:totalSks', canonicalJson(computeTotalSks(t.courses)));
   push('attr:tanggalLulus', canonicalJson(t.tanggalLulus));
+  // F8a: nomor transkrip resmi (mengikat kredensial ke nomor di server/URL)
+  if (opts?.nomor !== undefined) {
+    push('attr:nomor', canonicalJson(opts.nomor));
+  }
+  // F8a: predikat kelulusan (opsional, dihitung dari IPK)
+  if (opts?.predikat !== undefined) {
+    push('attr:predikat', canonicalJson(computePredikat(ipk, opts.predikat)));
+  }
 
   // mata kuliah
   for (const c of t.courses) {

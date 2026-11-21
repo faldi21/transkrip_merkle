@@ -22,6 +22,14 @@ pres-*.json
 presentasi-*.json
 anchor-receipt.json
 
+# F8: kode verifikasi (nomor+kode untuk BAA) & basis data server — jangan pernah di-commit
+codes.csv
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+apps/api/data.sqlite
+
 # Foundry
 out/
 cache/

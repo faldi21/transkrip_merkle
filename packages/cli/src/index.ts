@@ -9,13 +9,24 @@ import { assertChainId } from './env';
 import { runFixtures } from './fixtures';
 import { runGenerate } from './generate';
 import { runIssue } from './issue';
+import { runPdf } from './pdf';
 import { runPresent } from './present';
+import { runPublish } from './publish';
 import { runVerify } from './verify';
 import { REPO_ROOT } from './paths';
 
 loadDotenv({ path: join(REPO_ROOT, '.env') });
 
-const COMMANDS = ['generate', 'issue', 'anchor', 'present', 'verify', 'fixtures'] as const;
+const COMMANDS = [
+  'generate',
+  'issue',
+  'anchor',
+  'present',
+  'verify',
+  'fixtures',
+  'publish',
+  'pdf',
+] as const;
 
 function usage(): void {
   console.log('Penggunaan: pnpm cli <perintah> [opsi]');
@@ -58,6 +69,12 @@ async function main(): Promise<void> {
       break;
     case 'fixtures':
       runFixtures();
+      break;
+    case 'publish':
+      runPublish(flags);
+      break;
+    case 'pdf':
+      await runPdf(flags);
       break;
     default:
       console.error(`Perintah "${command}" belum diimplementasikan (menyusul di fase berikutnya).`);

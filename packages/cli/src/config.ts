@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Grading } from 'core';
+import type { Grading, PredikatRule } from 'core';
 import { z } from 'zod';
 import { REPO_ROOT } from './paths';
 
@@ -35,4 +35,14 @@ export function loadPrograms(path = join(REPO_ROOT, 'config', 'programs.json')):
 export function loadGrading(path = join(REPO_ROOT, 'config', 'grading.json')): Grading {
   const raw: unknown = JSON.parse(readFileSync(path, 'utf8'));
   return gradingFileSchema.parse(raw);
+}
+
+const predikatFileSchema = z.object({
+  _note: z.string().optional(),
+  rules: z.array(z.object({ min: z.number(), label: z.string().min(1) })).min(1),
+});
+
+export function loadPredikat(path = join(REPO_ROOT, 'config', 'predikat.json')): PredikatRule[] {
+  const raw: unknown = JSON.parse(readFileSync(path, 'utf8'));
+  return predikatFileSchema.parse(raw).rules;
 }

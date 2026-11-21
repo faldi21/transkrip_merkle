@@ -11,7 +11,8 @@
   "packageManager": "pnpm@10.24.0",
   "pnpm": {
     "onlyBuiltDependencies": [
-      "esbuild"
+      "esbuild",
+      "better-sqlite3"
     ]
   },
   "scripts": {

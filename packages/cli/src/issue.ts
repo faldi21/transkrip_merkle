@@ -5,15 +5,18 @@ import {
   transcriptSchema,
   type Credential,
   type Grading,
+  type IssuedNumbers,
   type Issuer,
+  type PredikatRule,
   type Transcript,
 } from 'core';
 import { type Hex } from 'viem';
 import { z } from 'zod';
 import type { Flags } from './args';
 import { requireString } from './args';
-import { loadGrading } from './config';
+import { loadGrading, loadPredikat } from './config';
 import { resolveIssueContext } from './env';
+import { formatKode, generateKode } from './kode';
 
 // File masukan boleh berupa array transkrip polos atau objek {transcripts: [...]}.
 const inputSchema = z.union([
@@ -67,9 +70,14 @@ export interface IssueParams {
   chainId: number;
   registry: Hex;
   grading: Grading;
+  predikat?: PredikatRule[];
 }
 
-export function buildBatch(params: IssueParams): { batchRoot: Hex; credentials: Credential[] } {
+export function buildBatch(params: IssueParams): {
+  batchRoot: Hex;
+  credentials: Credential[];
+  numbers: IssuedNumbers[];
+} {
   return issueBatch({
     transcripts: params.transcripts,
     grading: params.grading,
@@ -77,7 +85,15 @@ export function buildBatch(params: IssueParams): { batchRoot: Hex; credentials: 
     issuer: params.issuer,
     chainId: params.chainId,
     registry: params.registry,
+    predikat: params.predikat,
   });
+}
+
+// Tulis codes.csv (nomor, nim, kode) untuk BAA. File ini TIDAK di-commit (lihat .gitignore).
+// Mengembalikan jumlah baris.
+export function writeCodesCsv(outDir: string, rows: { nomor: string; nim: string; kode: string }[]): void {
+  const lines = ['nomor,nim,kode', ...rows.map((r) => `${r.nomor},${r.nim},${r.kode}`)];
+  writeFileSync(join(outDir, 'codes.csv'), `${lines.join('\n')}\n`);
 }
 
 export function runIssue(flags: Flags): void {
@@ -87,17 +103,20 @@ export function runIssue(flags: Flags): void {
 
   const transcripts = readTranscripts(inPath);
   const grading = loadGrading();
+  const predikat = loadPredikat();
   const { chainId, registry, issuer } = resolveIssueContext();
 
   const start = performance.now();
-  const { batchRoot, credentials } = buildBatch({
+  const { batchRoot, credentials, numbers } = buildBatch({
     transcripts,
     batchId,
     issuer,
     chainId,
     registry,
     grading,
+    predikat,
   });
+  mkdirSync(outDir, { recursive: true });
   writeIssueOutput({
     outDir,
     batchId,
@@ -108,8 +127,13 @@ export function runIssue(flags: Flags): void {
     transcripts,
     credentials,
   });
+
+  // F8a: nomor + kode verifikasi per mahasiswa -> codes.csv (untuk BAA, gitignored).
+  const codeRows = numbers.map((n) => ({ nomor: n.nomor, nim: n.nim, kode: formatKode(generateKode()) }));
+  writeCodesCsv(outDir, codeRows);
+
   const ms = performance.now() - start;
   console.log(
-    `issue: ${credentials.length} kredensial, batchRoot ${batchRoot} -> ${outDir} dalam ${ms.toFixed(0)} ms`,
+    `issue: ${credentials.length} kredensial + codes.csv, batchRoot ${batchRoot} -> ${outDir} dalam ${ms.toFixed(0)} ms`,
   );
 }
