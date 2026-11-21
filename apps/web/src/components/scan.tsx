@@ -1,32 +1,60 @@
-import { useEffect, useState } from 'react';
-import { Html5Qrcode } from 'html5-qrcode';
+import { useEffect, useRef, useState } from 'react';
+import { Html5Qrcode, Html5QrcodeScannerState } from 'html5-qrcode';
 
 // Pemindai QR via kamera (PRD 7.3). QR berisi URL biasa; hasil diteruskan ke onResult.
+//
+// Catatan implementasi: React StrictMode (dev) menjalankan efek dua kali (pasang→bersihkan→
+// pasang). Agar video tidak dobel, tiap efek membuat div anak TERPISAH (id acak) sebagai wadah
+// html5-qrcode, lalu membereskan instance-nya sendiri — termasuk bila start() baru selesai
+// setelah komponen dibersihkan.
 export function QrScanner({ onResult }: { onResult: (text: string) => void }) {
   const [error, setError] = useState('');
+  const hostRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
-    const id = 'qr-reader';
-    const scanner = new Html5Qrcode(id);
-    let started = false;
+    const host = hostRef.current;
+    if (!host) return;
+
+    const inner = document.createElement('div');
+    inner.id = `qr-${Math.random().toString(36).slice(2)}`;
+    host.appendChild(inner);
+
+    const scanner = new Html5Qrcode(inner.id);
+    let cancelled = false;
+
+    const stopAndRemove = () => {
+      scanner
+        .stop()
+        .then(() => scanner.clear())
+        .catch(() => {})
+        .finally(() => inner.remove());
+    };
+
     scanner
-      .start(
-        { facingMode: 'environment' },
-        { fps: 10, qrbox: 220 },
-        (text) => onResult(text),
-        () => {},
-      )
+      .start({ facingMode: 'environment' }, { fps: 10, qrbox: 220 }, (text) => onResult(text), () => {})
       .then(() => {
-        started = true;
+        // Sudah dibersihkan sebelum kamera siap -> hentikan instance ini.
+        if (cancelled) stopAndRemove();
       })
-      .catch(() => setError('Tidak bisa membuka kamera. Gunakan "Masukkan manual".'));
+      .catch(() => {
+        setError('Tidak bisa membuka kamera. Gunakan "Masukkan manual".');
+        inner.remove();
+      });
+
     return () => {
-      if (started) scanner.stop().then(() => scanner.clear()).catch(() => {});
+      cancelled = true;
+      // Jika sudah memindai, hentikan sekarang; jika belum, .then(cancelled) yang membereskan.
+      try {
+        if (scanner.getState() === Html5QrcodeScannerState.SCANNING) stopAndRemove();
+      } catch {
+        inner.remove();
+      }
     };
   }, [onResult]);
 
   return (
     <div>
-      <div id="qr-reader" className="w-full max-w-xs mx-auto rounded-[12px] overflow-hidden" />
+      <div ref={hostRef} className="w-full max-w-xs mx-auto rounded-[12px] overflow-hidden" />
       {error && <p className="text-danger text-sm mt-2">{error}</p>}
     </div>
   );
