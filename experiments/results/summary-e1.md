@@ -50,15 +50,17 @@ Registry: `0x2987C009917AF9014C808ab2776348145A54556c`.
 
 **Target daring: ✅ tercapai.**
 
-## S6 — akar dicatat lalu peran penerbit dicabut (langkah on-chain terakhir)
+## S6 — akar dicatat lalu peran penerbit dicabut (on-chain) ✅ TERCAPAI
 
-S6 butuh satu batch tambahan yang dicatat, lalu `ISSUER_ROLE` penerbitnya dicabut, sehingga
-`isValidRoot` berubah `false` dan verifikasi menghasilkan **E_ROOT_NOT_ANCHORED**. Ini belum
-otomatis karena memerlukan transaksi on-chain (ETH testnet + peran admin). Prosedur:
+Dieksekusi di Base Sepolia lewat `experiments/s6-revoke.ts` (anchor → cabut `ISSUER_ROLE` →
+verifikasi → kembalikan peran). Setelah peran dicabut, verifikasi presentasi batch S6 menghasilkan
+**E_ROOT_NOT_ANCHORED**; setelah peran dikembalikan, kembali **SAH** (batch utama juga pulih).
+Rincian transaksi dan tautan Basescan ada di [`summary-s6.md`](summary-s6.md).
 
-1. `pnpm cli anchor` sebuah batch kecil khusus S6, catat `txHash`.
-2. Cabut peran: jalankan `contracts/script/GrantIssuer.s.sol` dengan mode revoke untuk alamat penerbit.
-3. Verifikasi sebuah presentasi dari batch itu → harus **E_ROOT_NOT_ANCHORED**; dokumentasikan kedua `txHash`.
-4. (Opsional) beri kembali peran agar penerbit berfungsi lagi.
+| Langkah | Hasil |
+|---|---|
+| Baseline (peran aktif) | SAH |
+| ISSUER_ROLE dicabut | **E_ROOT_NOT_ANCHORED** |
+| Peran dikembalikan | SAH (dipulihkan) |
 
-**Status keseluruhan E1: ✅ off-chain penuh + daring, S6 menunggu langkah on-chain.**
+**Status keseluruhan E1: ✅ off-chain penuh + daring (S0/S7) + S6 on-chain — lengkap.**
