@@ -1,62 +1,48 @@
 import { useState } from 'react';
 import { verifyPresentation, type VerifyResult } from 'core';
 import { EXPECTED_CHAIN_ID, getPublicClient } from '../lib/client';
-import {
-  asCourse,
-  ERROR_EXPLANATIONS,
-  keyLabel,
-  ms,
-  scalarText,
-} from '../lib/display';
+import { awamMessage, ms } from '../lib/display';
 import { useRouter } from '../router';
+import {
+  IdentityCard,
+  parseDisclosed,
+  SemesterAccordion,
+  StatusBanner,
+  SummaryCards,
+  TechnicalDetails,
+} from '../components/transcript';
 
-const EXPLORER_TX = 'https://sepolia.basescan.org/tx/';
-
-interface Parsed {
-  pres: Record<string, unknown>;
+interface PresMeta {
+  transcript?: { root?: string };
+  batch?: { root?: string; txHash?: string | null };
+  registry?: string;
 }
 
+// Verifikasi presentasi dari berkas/tempel (jalur lanjutan; jalur utama lewat tautan /p).
 export function Verify() {
   const { search } = useRouter();
   const benchMode = new URLSearchParams(search).get('bench') === '1';
-
   const [text, setText] = useState('');
-  const [parsed, setParsed] = useState<Parsed | null>(null);
-  const [parseError, setParseError] = useState<string | null>(null);
+  const [parsed, setParsed] = useState<Record<string, unknown> | null>(null);
   const [result, setResult] = useState<VerifyResult | null>(null);
   const [busy, setBusy] = useState(false);
-  const [bench, setBench] = useState<BenchResult | null>(null);
+  const [bench, setBench] = useState<string | null>(null);
 
-  function loadText(raw: string) {
+  function load(raw: string) {
     setText(raw);
     setResult(null);
-    setParseError(null);
-    if (!raw.trim()) {
-      setParsed(null);
-      return;
-    }
     try {
-      setParsed({ pres: JSON.parse(raw) as Record<string, unknown> });
+      setParsed(raw.trim() ? (JSON.parse(raw) as Record<string, unknown>) : null);
     } catch {
       setParsed(null);
-      setParseError('Teks bukan JSON yang valid.');
     }
-  }
-
-  async function onFile(file: File) {
-    loadText(await file.text());
   }
 
   async function verify() {
     if (!parsed) return;
     setBusy(true);
-    setResult(null);
     try {
-      const res = await verifyPresentation(parsed.pres, {
-        client: getPublicClient(),
-        expectedChainId: EXPECTED_CHAIN_ID,
-      });
-      setResult(res);
+      setResult(await verifyPresentation(parsed, { client: getPublicClient(), expectedChainId: EXPECTED_CHAIN_ID }));
     } finally {
       setBusy(false);
     }
@@ -65,255 +51,83 @@ export function Verify() {
   async function runBench() {
     if (!parsed) return;
     setBusy(true);
-    try {
-      setBench(await benchmark(parsed.pres));
-    } finally {
-      setBusy(false);
+    const off: number[] = [];
+    const rpc: number[] = [];
+    for (let i = 0; i < 20; i++) {
+      const r = await verifyPresentation(parsed, { client: getPublicClient(), expectedChainId: EXPECTED_CHAIN_ID });
+      off.push(r.timings.offchain);
+      rpc.push(r.timings.rpc);
     }
+    const med = (a: number[]) => [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)]!;
+    setBench(`off-chain median ${ms(med(off))} · RPC median ${ms(med(rpc))}`);
+    setBusy(false);
   }
 
-  return (
-    <section className="page">
-      <h2>Verifikasi Presentasi</h2>
-      <p className="lead">
-        Unggah atau tempel berkas presentasi (tpres/1). Verifikasi berjalan sepenuhnya di peramban
-        ini: menghitung ulang bukti Merkle lalu mengecek akar batch ke blockchain Base Sepolia.
-      </p>
+  const meta = (parsed ?? {}) as PresMeta;
 
-      <label className="file-drop">
+  return (
+    <div className="max-w-2xl mx-auto space-y-4">
+      <h1 className="text-xl font-bold">Verifikasi berkas presentasi</h1>
+      <label className="flex items-center gap-3 p-3 border border-dashed border-black/20 rounded-[10px] cursor-pointer bg-surface">
         <input
           type="file"
           accept="application/json,.json"
           onChange={(e) => {
             const f = e.target.files?.[0];
-            if (f) void onFile(f);
+            if (f) void f.text().then(load);
           }}
         />
-        <span>Pilih berkas presentasi…</span>
       </label>
-
-      <details className="paste">
-        <summary>atau tempel JSON</summary>
+      <details className="text-sm">
+        <summary className="cursor-pointer text-muted">atau tempel JSON</summary>
         <textarea
+          className="w-full mt-2 rounded-[10px] border border-black/15 p-3 font-mono text-xs"
+          rows={6}
           value={text}
-          onChange={(e) => loadText(e.target.value)}
-          placeholder='{"version":"tpres/1", ...}'
-          rows={8}
-          spellCheck={false}
+          onChange={(e) => load(e.target.value)}
         />
       </details>
-
-      {parseError && <p className="alert error">{parseError}</p>}
-
-      <div className="actions">
-        <button type="button" className="primary" disabled={!parsed || busy} onClick={verify}>
+      <div className="flex gap-2">
+        <button
+          type="button"
+          className="rounded-[10px] bg-primary text-white font-semibold px-4 py-2 disabled:opacity-50"
+          disabled={!parsed || busy}
+          onClick={verify}
+        >
           {busy ? 'Memverifikasi…' : 'Verifikasi'}
         </button>
         {benchMode && (
-          <button type="button" disabled={!parsed || busy} onClick={runBench}>
-            Uji waktu ({BENCH_RUNS}×)
+          <button type="button" className="rounded-[10px] border border-black/15 px-4 py-2" disabled={!parsed || busy} onClick={runBench}>
+            Uji waktu (20×)
           </button>
         )}
       </div>
+      {bench && <p className="text-sm text-muted font-mono">{bench}</p>}
 
-      {result && <ResultView result={result} pres={parsed?.pres} />}
-      {benchMode && bench && <BenchView bench={bench} />}
-    </section>
-  );
-}
-
-// Baca metadata ringan dari presentasi yang sudah lolos verifikasi (struktur terjamin tpres/1).
-interface PresMeta {
-  issuer?: { address?: string; name?: string };
-  batch?: { batchId?: string; root?: string; txHash?: string | null };
-}
-
-function ResultView({ result, pres }: { result: VerifyResult; pres?: Record<string, unknown> }) {
-  const t = result.timings;
-  const meta = (pres ?? {}) as PresMeta;
-  return (
-    <div className="result">
-      {result.ok ? (
-        <div className="verdict valid">SAH</div>
-      ) : (
-        <div className="verdict invalid">TIDAK SAH</div>
-      )}
-
-      {!result.ok && (
-        <div className="alert error">
-          <strong>{result.code}</strong>
-          <p>{ERROR_EXPLANATIONS[result.code]}</p>
-          <p className="muted small">{result.detail}</p>
+      {result && !result.ok && (
+        <div className="space-y-3">
+          <StatusBanner verdict={result.code === 'E_RPC' ? 'takpasti' : 'tidaksah'} />
+          {result.code !== 'E_RPC' && <p className="text-danger text-sm">{awamMessage(result.code)}</p>}
         </div>
       )}
-
-      {result.ok && (
-        <div className="meta-card">
-          <div>
-            <span className="muted">Penerbit</span>
-            <strong>{meta.issuer?.name}</strong>
-            <span className="muted small mono">{meta.issuer?.address}</span>
-          </div>
-          <div>
-            <span className="muted">Batch</span>
-            <strong>{meta.batch?.batchId}</strong>
-          </div>
-          <div>
-            <span className="muted">Transaksi</span>
-            {meta.batch?.txHash ? (
-              <a href={`${EXPLORER_TX}${meta.batch.txHash}`} target="_blank" rel="noreferrer">
-                Lihat di Basescan ↗
-              </a>
-            ) : (
-              <span className="muted">—</span>
-            )}
-          </div>
-        </div>
-      )}
-
-      {result.ok && <DisclosedView disclosed={result.disclosed} />}
-
-      <div className="timings">
-        <span>parse {ms(t.parse)}</span>
-        <span>off-chain {ms(t.offchain)}</span>
-        <span>RPC {ms(t.rpc)}</span>
-        <span className="strong">total {ms(t.total)}</span>
-      </div>
-    </div>
-  );
-}
-
-function DisclosedView({ disclosed }: { disclosed: { key: string; value: unknown }[] }) {
-  const attrs = disclosed.filter((d) => !d.key.startsWith('course:'));
-  const courses = disclosed.filter((d) => d.key.startsWith('course:'));
-  return (
-    <>
-      {attrs.length > 0 && (
-        <table className="data-table">
-          <thead>
-            <tr>
-              <th>Atribut</th>
-              <th>Nilai</th>
-            </tr>
-          </thead>
-          <tbody>
-            {attrs.map((d) => (
-              <tr key={d.key}>
-                <td>{keyLabel(d.key)}</td>
-                <td>{scalarText(d.value)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
-
-      {courses.length > 0 && (
-        <table className="data-table">
-          <thead>
-            <tr>
-              <th>Kode</th>
-              <th>Nama</th>
-              <th className="num">SKS</th>
-              <th className="num">Smt</th>
-              <th>Nilai</th>
-            </tr>
-          </thead>
-          <tbody>
-            {courses.map((d) => {
-              const c = asCourse(d.value);
-              return (
-                <tr key={d.key}>
-                  <td>{c?.kode}</td>
-                  <td>{c?.nama}</td>
-                  <td className="num">{c?.sks}</td>
-                  <td className="num">{c?.semester}</td>
-                  <td>{c?.nilai}</td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      )}
-
-      <p className="privacy-note">
-        Baris lain pada transkrip tidak dikirimkan kepada Anda dan tidak dapat dilihat.
-      </p>
-    </>
-  );
-}
-
-// --- Uji waktu di peramban (PRD bagian 10, E3; tersembunyi di ?bench=1) ---
-
-const BENCH_RUNS = 20;
-
-interface Stats {
-  median: number;
-  p95: number;
-  min: number;
-  max: number;
-}
-
-interface BenchResult {
-  runs: number;
-  offchain: Stats;
-  rpc: Stats;
-  total: Stats;
-}
-
-function stats(values: number[]): Stats {
-  const sorted = [...values].sort((a, b) => a - b);
-  const q = (p: number) =>
-    sorted[Math.min(sorted.length - 1, Math.floor(p * sorted.length))] ?? 0;
-  return { median: q(0.5), p95: q(0.95), min: sorted[0] ?? 0, max: sorted[sorted.length - 1] ?? 0 };
-}
-
-async function benchmark(pres: unknown): Promise<BenchResult> {
-  const off: number[] = [];
-  const rpc: number[] = [];
-  const total: number[] = [];
-  for (let i = 0; i < BENCH_RUNS; i++) {
-    const res = await verifyPresentation(pres, {
-      client: getPublicClient(),
-      expectedChainId: EXPECTED_CHAIN_ID,
-    });
-    off.push(res.timings.offchain);
-    rpc.push(res.timings.rpc);
-    total.push(res.timings.total);
-  }
-  return { runs: BENCH_RUNS, offchain: stats(off), rpc: stats(rpc), total: stats(total) };
-}
-
-function BenchView({ bench }: { bench: BenchResult }) {
-  const rows: [string, Stats][] = [
-    ['Off-chain', bench.offchain],
-    ['RPC', bench.rpc],
-    ['Total', bench.total],
-  ];
-  return (
-    <div className="result">
-      <h3>Uji waktu ({bench.runs}×)</h3>
-      <table className="data-table">
-        <thead>
-          <tr>
-            <th>Tahap</th>
-            <th className="num">median</th>
-            <th className="num">p95</th>
-            <th className="num">min</th>
-            <th className="num">maks</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map(([name, s]) => (
-            <tr key={name}>
-              <td>{name}</td>
-              <td className="num">{ms(s.median)}</td>
-              <td className="num">{ms(s.p95)}</td>
-              <td className="num">{ms(s.min)}</td>
-              <td className="num">{ms(s.max)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      {result?.ok &&
+        (() => {
+          const { attrs, courses } = parseDisclosed(result.disclosed);
+          return (
+            <div className="space-y-4">
+              <StatusBanner verdict="asli" />
+              <IdentityCard attrs={attrs} />
+              <SummaryCards attrs={attrs} courseCount={courses.length} />
+              <SemesterAccordion courses={courses} />
+              <TechnicalDetails
+                transcriptRoot={meta.transcript?.root}
+                batchRoot={meta.batch?.root}
+                registry={meta.registry}
+                txHash={meta.batch?.txHash}
+              />
+            </div>
+          );
+        })()}
     </div>
   );
 }

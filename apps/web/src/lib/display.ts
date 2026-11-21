@@ -1,6 +1,6 @@
-import type { VerifyErrorCode } from 'core';
+import type { Grading } from 'core';
 
-// Label manusiawi untuk kunci daun (lihat PRD 5.2).
+// Label manusiawi untuk kunci daun (PRD 5.2 & 3.1).
 const ATTR_LABELS: Record<string, string> = {
   'attr:nim': 'NIM',
   'attr:nama': 'Nama',
@@ -8,6 +8,8 @@ const ATTR_LABELS: Record<string, string> = {
   'attr:ipk': 'IPK',
   'attr:totalSks': 'Total SKS',
   'attr:tanggalLulus': 'Tanggal Lulus',
+  'attr:nomor': 'Nomor Transkrip',
+  'attr:predikat': 'Predikat',
 };
 
 export function keyLabel(key: string): string {
@@ -36,29 +38,58 @@ export function asCourse(value: unknown): CourseValue | null {
   return null;
 }
 
-// Nilai atribut untuk tampilan ringkas (string/number sudah ter-parse dari JSON kanonis).
 export function scalarText(value: unknown): string {
   if (value === null || value === undefined) return '';
   if (typeof value === 'string') return value;
   return String(value);
 }
 
-// Penjelasan ramah bahasa Indonesia per kode galat (PRD bagian 7 & 9).
-export const ERROR_EXPLANATIONS: Record<VerifyErrorCode, string> = {
-  E_SCHEMA: 'Berkas presentasi tidak sesuai format yang diharapkan (tpres/1).',
-  E_EMPTY: 'Presentasi tidak memuat satu pun baris yang diungkap.',
-  E_DUPLICATE_KEY: 'Terdapat baris dengan kunci ganda pada presentasi.',
-  E_CHAIN_MISMATCH: 'Presentasi dibuat untuk jaringan yang berbeda dari yang diperiksa.',
-  E_LEAF_PROOF:
-    'Bukti Merkle sebuah baris tidak cocok dengan akar transkrip. Isi baris kemungkinan telah diubah.',
-  E_TRANSCRIPT_PROOF:
-    'Bukti transkrip tidak membawa ke akar batch. Akar transkrip atau akar batch kemungkinan telah diganti.',
-  E_ROOT_NOT_ANCHORED:
-    'Akar batch tidak tercatat di blockchain, atau penerbitnya tidak lagi berwenang.',
-  E_ISSUER_MISMATCH:
-    'Penerbit yang mencatat akar di blockchain berbeda dari penerbit yang tertera di presentasi.',
-  E_RPC: 'Gagal menghubungi jaringan blockchain. Status keabsahan tidak dapat disimpulkan — coba lagi.',
+// Warna chip nilai (PRD 7.2): A hijau, AB/B biru, BC/C kuning, D/E merah. Huruf selalu tampil.
+export function gradeChipClass(nilai: string): string {
+  const n = nilai.toUpperCase();
+  if (n === 'A') return 'grade-chip grade-a';
+  if (n === 'AB' || n === 'B') return 'grade-chip grade-b';
+  if (n === 'BC' || n === 'C') return 'grade-chip grade-c';
+  return 'grade-chip grade-d';
+}
+
+// Pesan galat untuk pemeriksa awam (PRD tabel 7.4). Kunci: kode galat (verify & official).
+export const AWAM_MESSAGE: Record<string, string> = {
+  E_TREE_MISMATCH: 'Isi transkrip tidak sama dengan yang dicatat kampus. Data kemungkinan telah diubah.',
+  E_LEAF_PROOF: 'Isi transkrip tidak sama dengan yang dicatat kampus. Data kemungkinan telah diubah.',
+  E_NUMBER_MISMATCH: 'Data yang diterima bukan milik nomor transkrip ini.',
+  E_TRANSCRIPT_PROOF: 'Transkrip ini tidak tercatat sebagai terbitan resmi.',
+  E_ROOT_NOT_ANCHORED: 'Transkrip ini tidak tercatat sebagai terbitan resmi.',
+  E_ISSUER_MISMATCH: 'Penerbit yang tercantum tidak sesuai dengan catatan resmi.',
+  E_CHAIN_MISMATCH: 'Transkrip ini tercatat di jaringan yang berbeda dari jaringan resmi.',
+  E_SCHEMA: 'Format data rusak atau tidak dikenali.',
+  E_DUPLICATE_KEY: 'Format data rusak atau tidak dikenali.',
+  E_EMPTY: 'Format data rusak atau tidak dikenali.',
+  E_RPC: 'Belum dapat dipastikan. Coba lagi beberapa saat lagi.',
+  W_SUMMARY_INCONSISTENT: 'Ringkasan IPK atau SKS tidak sesuai dengan daftar nilai. Konfirmasikan ke kampus.',
 };
+
+export function awamMessage(code: string): string {
+  return AWAM_MESSAGE[code] ?? 'Terjadi masalah saat memverifikasi.';
+}
+
+// E_RPC & galat server = "belum dapat dipastikan" (bukan palsu).
+export function isUncertain(code: string): boolean {
+  return code === 'E_RPC';
+}
+
+const BULAN = [
+  'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+  'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember',
+];
+
+export function formatTanggal(iso: string | null | undefined): string {
+  if (!iso) return '-';
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
+  if (!m) return iso;
+  const [, y, mo, d] = m;
+  return `${Number(d)} ${BULAN[Number(mo) - 1]} ${y}`;
+}
 
 export function downloadJson(obj: unknown, filename: string): void {
   const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
@@ -75,5 +106,8 @@ export function timestampSlug(d: Date = new Date()): string {
 }
 
 export function ms(n: number): string {
-  return `${n.toFixed(1)} ms`;
+  return `${n.toFixed(0)} ms`;
 }
+
+// Skala nilai (config/grading.json) untuk pemeriksaan ringkasan W_SUMMARY_INCONSISTENT.
+export const GRADING: Grading = { A: 4.0, AB: 3.5, B: 3.0, BC: 2.5, C: 2.0, D: 1.0, E: 0.0 };

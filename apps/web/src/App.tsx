@@ -1,54 +1,40 @@
+import { ShieldCheck } from 'lucide-react';
 import { Holder } from './pages/Holder';
+import { Home } from './pages/Home';
+import { Official } from './pages/Official';
 import { Present } from './pages/Present';
 import { Verify } from './pages/Verify';
 import { Link, RouterProvider, useRouter } from './router';
 
-function Home() {
-  return (
-    <section className="page">
-      <h2>Verifikasi transkrip tanpa membuka seluruh isinya</h2>
-      <p className="lead">
-        Prototipe pengungkapan selektif berbasis pohon Merkle ber-salt, dengan akar batch dicatat di
-        Base Sepolia. Pilih peran Anda:
-      </p>
-      <div className="card-grid">
-        <Link to="/holder" className="card">
-          <h3>Pemegang</h3>
-          <p>Unggah kredensial, pilih baris yang ingin dibuka, lalu unduh presentasi.</p>
-        </Link>
-        <Link to="/verify" className="card">
-          <h3>Pemeriksa</h3>
-          <p>Unggah presentasi dan verifikasi keabsahannya langsung di peramban.</p>
-        </Link>
-      </div>
-      <p className="muted small">Data sintetis — bukan data pribadi asli.</p>
-    </section>
-  );
-}
-
 function Shell() {
   const { path } = useRouter();
+
   let page;
   if (path === '/holder') page = <Holder />;
   else if (path === '/verify') page = <Verify />;
   else if (path === '/p') page = <Present />;
+  else if (path.startsWith('/t/')) page = <Official nomor={decodeURIComponent(path.slice('/t/'.length))} />;
   else page = <Home />;
+
+  const isHome = path === '/' || path === '';
 
   return (
     <>
-      <header className="topbar">
-        <Link to="/" className="brand">
-          Transkrip·Merkle
-        </Link>
-        <nav>
-          <Link to="/holder">Pemegang</Link>
-          <Link to="/verify">Pemeriksa</Link>
-        </nav>
+      <header className="no-print bg-primary text-white">
+        <div className="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between">
+          <Link to="/" className="inline-flex items-center gap-2 font-display font-bold">
+            <ShieldCheck size={20} aria-hidden /> Transkrip·Merkle
+          </Link>
+          {!isHome && (
+            <nav className="text-sm">
+              <Link to="/" className="opacity-90 hover:opacity-100">
+                Beranda
+              </Link>
+            </nav>
+          )}
+        </div>
       </header>
-      <main>{page}</main>
-      <footer className="footer">
-        <span>Prototipe penelitian RisetMu · Base Sepolia (jaringan uji) · data sintetis</span>
-      </footer>
+      <main className="px-4 py-6">{page}</main>
     </>
   );
 }
