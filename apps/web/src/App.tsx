@@ -1,4 +1,5 @@
 import { Holder } from './pages/Holder';
+import { Present } from './pages/Present';
 import { Verify } from './pages/Verify';
 import { Link, RouterProvider, useRouter } from './router';
 
@@ -30,6 +31,7 @@ function Shell() {
   let page;
   if (path === '/holder') page = <Holder />;
   else if (path === '/verify') page = <Verify />;
+  else if (path === '/p') page = <Present />;
   else page = <Home />;
 
   return (

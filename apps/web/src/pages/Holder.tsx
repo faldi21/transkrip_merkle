@@ -8,6 +8,8 @@ import {
   scalarText,
   timestampSlug,
 } from '../lib/display';
+import { QR_MAX_LEN, shareLink } from '../lib/share';
+import { Qr } from '../components/Qr';
 
 interface Loaded {
   cred: Credential;
@@ -82,10 +84,31 @@ export function Holder() {
     });
   }
 
-  function download() {
-    if (!cred) return;
+  // Presentasi + tautan berbagi (F8b). Fragment '#' tak pernah dikirim ke server.
+  const share = useMemo(() => {
+    if (!cred || selected.size === 0) return null;
     const pres = createPresentation(cred, [...selected]);
-    downloadJson(pres, `presentasi-${timestampSlug()}.json`);
+    const link = shareLink(window.location.origin, pres);
+    return { pres, link };
+  }, [cred, selected]);
+
+  const [copied, setCopied] = useState(false);
+  const [showQr, setShowQr] = useState(false);
+
+  function download() {
+    if (!share) return;
+    downloadJson(share.pres, `presentasi-${timestampSlug()}.json`);
+  }
+
+  async function copyLink() {
+    if (!share) return;
+    try {
+      await navigator.clipboard.writeText(share.link);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch {
+      setCopied(false);
+    }
   }
 
   const total = cred?.leaves.length ?? 0;
@@ -234,12 +257,38 @@ export function Holder() {
             </tbody>
           </table>
 
-          <div className="actions">
-            <button type="button" className="primary" disabled={chosen === 0} onClick={download}>
-              Unduh presentasi ({chosen} baris)
-            </button>
-            {chosen === 0 && <span className="muted">Pilih minimal satu baris.</span>}
-          </div>
+          <h3>Bagikan</h3>
+          {chosen === 0 ? (
+            <p className="muted">Pilih minimal satu baris untuk membuat tautan.</p>
+          ) : (
+            <div className="share">
+              <div className="actions">
+                <button type="button" className="primary" onClick={copyLink}>
+                  {copied ? 'Tersalin ✓' : 'Salin tautan'}
+                </button>
+                <button type="button" onClick={() => setShowQr((v) => !v)}>
+                  {showQr ? 'Sembunyikan QR' : 'Tampilkan QR'}
+                </button>
+                <button type="button" onClick={download}>
+                  Unduh file ({chosen} baris)
+                </button>
+              </div>
+
+              <input className="share-link" type="text" readOnly value={share?.link ?? ''} />
+
+              {showQr &&
+                (share && share.link.length <= QR_MAX_LEN ? (
+                  <div className="qr-box">
+                    <Qr text={share.link} />
+                    <p className="muted small">Pindai untuk membuka presentasi.</p>
+                  </div>
+                ) : (
+                  <p className="alert warn">
+                    Terlalu banyak baris untuk QR. Gunakan tautan atau unduh file.
+                  </p>
+                ))}
+            </div>
+          )}
         </>
       )}
     </section>
