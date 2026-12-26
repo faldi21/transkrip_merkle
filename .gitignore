@@ -44,3 +44,7 @@ coverage/
 # misc
 *.log
 .DS_Store
+
+# dokumentasi markdown: kecualikan semua .md dari repo KECUALI README.md
+*.md
+!README.md
